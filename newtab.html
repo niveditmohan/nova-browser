@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><title>New Tab</title>
+<link rel="stylesheet" href="theme.css"/>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--mesh),var(--bg);color:var(--text);font-family:var(--font-ui);user-select:none;overflow:hidden}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--lg);backdrop-filter:blur(var(--blur)) saturate(1.7)}
+.meta{position:absolute;top:18px;left:22px;display:flex;gap:8px}
+.pill{padding:5px 11px;border-radius:999px;font:10.5px Silkscreen,monospace;text-transform:uppercase;color:var(--muted)}
+#clock{font:clamp(38px,6vw,60px)/1 Michroma,sans-serif}
+#greet{margin-top:-6px;font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
+form{width:min(420px,80vw);height:42px;display:flex;align-items:center;padding:0 5px 0 18px;border-radius:999px;margin-top:6px}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:14px var(--font-ui)}
+input::placeholder{color:var(--muted)}
+form button{height:32px;padding:0 18px;border:0;border-radius:999px;background:var(--text);color:var(--ink);font:10px Michroma;cursor:pointer}
+.tiles{display:flex;gap:14px;margin-top:14px}
+.tile{width:96px;height:64px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;border-radius:calc(var(--r)*.8);color:var(--text);text-decoration:none;transform:translateY(var(--y)) rotate(var(--rot));transition:transform .22s}
+.tile:hover{transform:translateY(-8px) rotate(0) scale(1.06)}
+.tile b{font:9.5px Michroma;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile small{font:9px Silkscreen;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dim{opacity:.0;position:absolute}
+@media(max-width:760px){.tiles{display:none}}
+</style></head>
+<body>
+<div class="meta"><span class="pill glass" id="date"></span><span class="pill glass" id="blocked"></span><span class="pill glass" id="privTag" hidden>Private window</span></div>
+<div id="clock"></div><div id="greet"></div>
+<form class="glass" id="f"><input id="q" placeholder="Search the web or type an address" autocomplete="off" autofocus><button>GO</button></form>
+<div class="tiles" id="tiles"></div>
+<script>
+let C={};try{C=JSON.parse(new URLSearchParams(location.search).get('cfg')||'{}')}catch{}
+document.body.dataset.theme=C.theme||'mono';
+const OKV=['--blur','--ga','--r','--glow','--font-ui','--accent'];
+Object.entries(C.vars||{}).forEach(([k,v])=>{if(OKV.includes(k))document.body.style.setProperty(k,String(v))});
+const on=(v)=>v!==false;
+blocked.textContent=(+C.blocked||0).toLocaleString()+' blocked';
+privTag.hidden=!C.priv;
+clock.hidden=!on(C.clock);greet.hidden=!on(C.greet);f.hidden=!on(C.search);
+const R=[-4,3,-2,5,-5,2,-3],Y=[0,16,-8,12,-12,9,-4];
+tiles.hidden=!on(C.tiles);
+(C.pins||[]).slice(0,8).forEach((p,i)=>{const [n,d]=String(p).split('|').map(x=>x.trim());
+ if(!n||!d||!/^[a-z0-9.-]+(:\d+)?(\/\S*)?$/i.test(d))return;
+ const a=document.createElement('a');a.className='tile glass';a.href='https://'+d;
+ a.style.setProperty('--rot',R[i%7]+'deg');a.style.setProperty('--y',Y[i%7]+'px');
+ const b=document.createElement('b');b.textContent=n.toUpperCase();const s=document.createElement('small');s.textContent=d.replace(/\/.*$/,'');
+ a.append(b,s);tiles.append(a)});
+function tick(){const d=new Date(),h=d.getHours();
+ clock.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:!C.h24});
+ date.textContent=d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+ greet.textContent=(h<5?'Still up?':h<12?'Good morning':h<18?'Good afternoon':'Good evening').toUpperCase();}
+tick();setInterval(tick,15000);
+const ENG=(typeof C.engine==='string'&&/^https:\/\/.+%s/.test(C.engine))?C.engine:'https://duckduckgo.com/?q=%s';
+f.onsubmit=e=>{e.preventDefault();const s=q.value.trim();if(!s)return;
+ const host=!/\s/.test(s)&&(/^localhost(:\d+)?(\/.*)?$/i.test(s)||/^([\w-]+\.)+[a-z]{2,}(:\d+)?(\/.*)?$/i.test(s));
+ location.href=/^[a-z][a-z0-9+.-]*:\/\//i.test(s)?s:host?'https://'+s:ENG.replace('%s',encodeURIComponent(s))};
+</script></body></html>

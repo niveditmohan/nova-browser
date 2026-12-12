@@ -1,0 +1,18 @@
+{
+  "name": "nova-browser",
+  "productName": "Nova",
+  "version": "4.1.0",
+  "description": "A minimal, privacy-first desktop browser with a floating glass dock, built on Electron.",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node scripts/build-win.js",
+    "update-blocklist": "node scripts/update-blocklist.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^45.5.0",
+    "resedit": "^2.0.3"
+  }
+}

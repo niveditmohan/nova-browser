@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src * data:;" />
+  <title>Nova</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="mono">
+  <div id="bg"></div>
+  <header id="strip"><span class="logo"></span><span class="mark">NOVA</span><span id="privTag" hidden>PRIVATE</span><span id="pageTitle"></span></header>
+  <main id="stage"><section id="views"></section></main>
+  <nav id="dock">
+    <button id="back" class="ib" title="Back (Alt+Left)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button id="forward" class="ib" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button id="reload" class="ib" title="Reload (Ctrl+R)">
+      <svg class="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button id="addr" title="Search or enter address (Ctrl+L)"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="addrText">Search or type…</span></button>
+    <div id="tabs"></div>
+    <button id="newtab" class="ib" title="New tab (Ctrl+T)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <span class="sep"></span>
+    <button id="shield" class="ib" title="Privacy shield"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span id="shieldCount"></span></button>
+    <button id="menu" class="ib" title="Menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+  </nav>
+  <div id="palette" class="overlay" hidden><div class="pal"><input id="palIn" spellcheck="false" autocomplete="off" placeholder="Search, type an address, or run a command" /><div id="palList"></div></div></div>
+  <div id="pop" class="pop" hidden>
+    <div class="pop-head">Privacy</div>
+    <div class="pop-stats">
+      <div class="stat solid"><small>This page</small><b id="popPage">0</b></div>
+      <div class="stat"><small>All time</small><b id="popAll">0</b></div>
+    </div>
+    <div id="opts"></div>
+  </div>
+  <div id="mpop" class="pop menu" hidden></div>
+  <div id="sheet" class="overlay" hidden><div class="sheet"><nav id="snav"></nav><div id="sbody"></div><button id="sclose" class="ib" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
