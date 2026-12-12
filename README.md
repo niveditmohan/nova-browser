@@ -4,7 +4,7 @@
 
 **A minimal, privacy-first desktop browser with a floating glass dock.** Built on Electron.
 
-![Nova](docs/screenshots/01-hero.png)
+![Nova](docs/screenshots/15-private-window.png)
 
 Most browsers stack a title bar, a tab strip, a toolbar and a bookmarks bar above your page. Nova puts everything in one floating capsule at the bottom of the window and gives the whole page the rest of the space. Tabs shrink to favicon dots, the address bar is a command bar, and privacy protection is on by default.
 
