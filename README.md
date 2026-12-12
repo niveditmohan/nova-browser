@@ -1,5 +1,7 @@
 # Nova
 
+[Watch the demo video](https://github.com/niveditmohan/nova-browser/releases/latest)
+
 **A minimal, privacy-first desktop browser with a floating glass dock.** Built on Electron.
 
 ![Nova](docs/screenshots/01-hero.png)
